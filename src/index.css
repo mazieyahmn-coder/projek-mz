@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F9F6EE;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F2ECE0;
+  --color-border-soft: #DFD6C4;
+  --color-ink: #1E1916;
+  --color-ink-muted: #5C5248;
+  --color-royal: #6A1B29;
+  --color-royal-hover: #51131E;
+  --color-gold: #A87B22;
+  --color-gold-light: #C99C42;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+/* Gentle compositor-only royal background animations */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes drift-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(18px, -22px, 0) rotate(14deg);
+  }
+  66% {
+    transform: translate3d(-12px, -10px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes aura-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(40px, -28px, 0) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes aura-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-36px, 32px, 0) scale(1.16);
+    opacity: 0.95;
+  }
+}
+
+@keyframes card-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 123, 34, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(168, 123, 34, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 123, 34, 0);
+  }
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-royal-spin {
+  animation: slow-spin 42s linear infinite;
+}
+
+.animate-royal-spin-reverse {
+  animation: slow-spin-reverse 54s linear infinite;
+}
+
+.animate-drift-float {
+  animation: drift-float 14s ease-in-out infinite;
+}
+
+.animate-aura-drift {
+  animation: aura-drift 16s ease-in-out infinite;
+}
+
+.animate-aura-drift-alt {
+  animation: aura-drift-alt 20s ease-in-out infinite;
+}
+
+.animate-card-highlight {
+  animation: card-highlight 1.8s ease-out 2;
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bar 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-royal-spin,
+  .animate-royal-spin-reverse,
+  .animate-drift-float,
+  .animate-aura-drift,
+  .animate-aura-drift-alt,
+  .eq-bar {
+    animation: none;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}

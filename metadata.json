@@ -1,0 +1,6 @@
+{
+  "name": "Bahasa Diraja — Panduan Interaktif",
+  "description": "Laman pembelajaran interaktif berdasarkan buku Bahasa Diraja karya Prof. Emeritus Dato' Dr. Hajah Asmah Haji Omar lengkap dengan audio suara Bahasa Melayu, kuiz, dan ruang bertanya pintar.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
